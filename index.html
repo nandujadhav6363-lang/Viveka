@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2F23">
+<title>VIVEKA</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0B2F23;--card:#12402F;--deep:#08241B;--line:rgba(255,255,255,.12);--txt:#F4F8F4;--mut:rgba(244,248,244,.76);--acc:#8FDDB0;--ink:#0B2F23}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt)}
+body{font-family:'Noto Sans Kannada',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100dvh}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+#app{max-width:480px;margin:0 auto;padding:22px 16px 110px;display:flex;flex-direction:column;gap:16px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:13px;letter-spacing:3px;font-weight:700;color:var(--acc);font-family:system-ui,sans-serif}
+.hello{font-size:25px;font-weight:700;line-height:1.35}
+.date{font-size:13px;color:var(--mut)}
+.lang{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;min-height:44px}
+.lang span{padding:9px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--mut);display:flex;align-items:center}
+.lang span.on{background:var(--txt);color:var(--ink)}
+.bar{display:flex;align-items:center;gap:10px}
+.bar h1{font-size:22px;margin:0;font-weight:700}
+.quote{background:var(--txt);color:var(--ink);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.quote .k{font-size:11px;letter-spacing:1.5px;font-weight:700;color:#1C6B4A}
+.quote .q{font-size:17px;font-weight:600;line-height:1.55}
+.quote .a{font-size:13px;color:#3A5A4A}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.prog{display:flex;align-items:center;gap:18px}
+.ring{position:relative;width:84px;height:84px;flex-shrink:0}
+.ring svg{transform:rotate(-90deg);display:block}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;font-family:system-ui,sans-serif}
+.prog .t{font-size:16px;font-weight:700}
+.prog .s{font-size:13px;color:var(--mut);line-height:1.5;margin-top:2px}
+.prog .f{font-size:12px;color:var(--acc);font-weight:600;margin-top:4px}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+h2{font-size:16px;margin:0;font-weight:700}
+.lnk{background:none;border:0;color:var(--acc);font-size:13px;font-weight:600;padding:8px 0;min-height:36px}
+.sec{display:flex;flex-direction:column;gap:10px}
+.task{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 8px 6px 12px;min-height:56px}
+.chk{width:44px;height:44px;margin:-8px;flex-shrink:0;background:none;border:0;display:flex;align-items:center;justify-content:center}
+.chk i{width:26px;height:26px;border-radius:8px;border:2px solid rgba(244,248,244,.6);display:flex;align-items:center;justify-content:center}
+.task.done .chk i{background:var(--acc);border-color:var(--acc)}
+.chk svg{display:none}
+.task.done .chk svg{display:block}
+.tt{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0;padding-left:8px}
+.tn{font-size:15px;font-weight:500;word-break:break-word}
+.tm{font-size:12px;color:var(--mut)}
+.task.done .tn{text-decoration:line-through;opacity:.7}
+.del{width:44px;height:44px;background:none;border:0;color:var(--mut);display:flex;align-items:center;justify-content:center}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mut);font-size:14px;line-height:1.7}
+.btn{background:var(--acc);color:var(--ink);border:0;border-radius:12px;padding:0 20px;min-height:46px;font-weight:700;font-size:15px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 6px}
+.tile{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0}
+.tile i{width:52px;height:52px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.tile span{font-size:12px}
+.dnav{display:flex;align-items:center;gap:8px}
+.dnav button{background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:44px;min-width:44px;font-size:20px}
+.dnav .dl{flex:1;font-size:14px;font-weight:600}
+.add{display:flex;flex-direction:column;gap:8px}
+.add input{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:48px;width:100%;outline:0}
+.add input:focus{border-color:var(--acc)}
+.add .r{display:flex;gap:8px}
+.add .r input{flex:1}
+.add .btn{margin:0;min-width:110px}
+input[type=time]{color-scheme:dark}
+.soon{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:36px 20px}
+.soon .p{color:var(--mut);font-size:14px;line-height:1.7}
+.opt{display:flex;gap:8px}
+.opt button{flex:1;min-height:46px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:700}
+.opt button.on{background:var(--txt);color:var(--ink)}
+.note{font-size:14px;color:var(--mut);line-height:1.75}
+.danger{background:none;border:1px solid #E58B8B;color:#F4B4B4;border-radius:12px;min-height:46px;font-weight:600;padding:0 16px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--deep);border-top:1px solid var(--line);padding:8px 6px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav div{max-width:480px;margin:0 auto;display:flex;justify-content:space-around}
+nav button{background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;min-height:48px;font-size:11px}
+nav button.on{color:var(--acc);font-weight:700}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+'use strict';
+var KEY='viveka_v1';
+var VERSION='0.1';
+
+var I18N={
+kn:{
+gM:'ಶುಭೋದಯ',gA:'ಶುಭ ಮಧ್ಯಾಹ್ನ',gE:'ಶುಭ ಸಂಜೆ',gN:'ಶುಭ ರಾತ್ರಿ',
+quoteK:'ಇಂದಿನ ಪ್ರೇರಣೆ',swami:'— ಸ್ವಾಮಿ ವಿವೇಕಾನಂದ',
+progress:'ಇಂದಿನ ಸಾಧನೆ',doneOf:'ಕೆಲಸಗಳು ಪೂರ್ಣ',keep:'ಹೀಗೇ ಮುಂದುವರಿಸಿ!',startNow:'ಇಂದಿನ ಮೊದಲ ಕೆಲಸ ಸೇರಿಸಿ.',
+streak:'ನಿರಂತರ ಅಭ್ಯಾಸ',days:'ದಿನ',
+todayTasks:'ಇಂದಿನ ಕೆಲಸಗಳು',seeAll:'ಎಲ್ಲವನ್ನೂ ನೋಡಿ',mySec:'ನನ್ನ ವಿಭಾಗಗಳು',
+empty:'ಈ ದಿನಕ್ಕೆ ಯಾವುದೇ ಕೆಲಸ ಇಲ್ಲ.',addTask:'ಕೆಲಸ ಸೇರಿಸಿ',
+ph:'ಹೊಸ ಕೆಲಸ ಬರೆಯಿರಿ',add:'ಸೇರಿಸಿ',time:'ಸಮಯ (ಐಚ್ಛಿಕ)',today:'ಇಂದು',
+prev:'ಹಿಂದಿನ ದಿನ',next:'ಮುಂದಿನ ದಿನ',del:'ಅಳಿಸಿ',mark:'ಪೂರ್ಣ ಎಂದು ಗುರುತಿಸಿ',
+soon:'ಶೀಘ್ರದಲ್ಲಿ ಬರಲಿದೆ',soonD:'ಈ ವಿಭಾಗವನ್ನು ಮುಂದಿನ ಹಂತಗಳಲ್ಲಿ ಸೇರಿಸಲಾಗುತ್ತದೆ.',
+language:'ಭಾಷೆ',privacy:'ನಿಮ್ಮ ಎಲ್ಲಾ ಮಾಹಿತಿ ಈ ಫೋನ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ. ಯಾವುದೇ ಸರ್ವರ್‌ಗೆ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದಿದ್ದರೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ.',
+clear:'ಎಲ್ಲಾ ಮಾಹಿತಿ ಅಳಿಸಿ',confirmClear:'ಎಲ್ಲಾ ಕೆಲಸಗಳು ಮತ್ತು ಮಾಹಿತಿ ಶಾಶ್ವತವಾಗಿ ಅಳಿಯುತ್ತವೆ. ಖಚಿತವೇ?',
+version:'ಆವೃತ್ತಿ',
+nHome:'ಮುಖಪುಟ',nPlan:'ಯೋಜನೆ',nReport:'ವರದಿ',nDiary:'ಡೈರಿ',nSet:'ಸೆಟ್ಟಿಂಗ್ಸ್',
+s_plan:'ಯೋಜನೆ',s_edu:'ಶಿಕ್ಷಣ',s_lang:'ಭಾಷೆ',s_health:'ಆರೋಗ್ಯ',s_pers:'ವ್ಯಕ್ತಿತ್ವ',s_spirit:'ಆಧ್ಯಾತ್ಮ',s_book:'ಪುಸ್ತಕ',s_goal:'ಗುರಿ',s_report:'ವರದಿ',s_diary:'ಡೈರಿ'
+},
+en:{
+gM:'Good morning',gA:'Good afternoon',gE:'Good evening',gN:'Good night',
+quoteK:'TODAY\'S INSPIRATION',swami:'— Swami Vivekananda',
+progress:'Today\'s progress',doneOf:'tasks done',keep:'Keep going!',startNow:'Add your first task for today.',
+streak:'Streak',days:'days',
+todayTasks:'Today\'s tasks',seeAll:'See all',mySec:'My sections',
+empty:'No tasks for this day.',addTask:'Add a task',
+ph:'Write a new task',add:'Add',time:'Time (optional)',today:'Today',
+prev:'Previous day',next:'Next day',del:'Delete',mark:'Mark as done',
+soon:'Coming soon',soonD:'This section will be added in the next steps.',
+language:'Language',privacy:'All your data stays on this phone. Nothing is sent to any server. It works without internet.',
+clear:'Delete all data',confirmClear:'All tasks and data will be deleted permanently. Are you sure?',
+version:'Version',
+nHome:'Home',nPlan:'Planner',nReport:'Reports',nDiary:'Journal',nSet:'Settings',
+s_plan:'Planner',s_edu:'Education',s_lang:'Language',s_health:'Health',s_pers:'Personality',s_spirit:'Spirit',s_book:'Books',s_goal:'Goals',s_report:'Reports',s_diary:'Journal'
+}};
+
+var QUOTES=[
+{kn:'ಎದ್ದೇಳಿ, ಜಾಗೃತರಾಗಿ, ಗುರಿ ಮುಟ್ಟುವವರೆಗೂ ನಿಲ್ಲದಿರಿ.',en:'Arise, awake, and stop not till the goal is reached.'},
+{kn:'ನಿಮ್ಮ ಮೇಲೆ ನಿಮಗೇ ನಂಬಿಕೆ ಇಲ್ಲದಿದ್ದರೆ ದೇವರಲ್ಲಿ ನಂಬಿಕೆ ಬರಲು ಸಾಧ್ಯವಿಲ್ಲ.',en:'You cannot believe in God until you believe in yourself.'},
+{kn:'ಒಂದು ಆಲೋಚನೆಯನ್ನು ಆರಿಸಿ; ಅದನ್ನೇ ನಿಮ್ಮ ಜೀವನವನ್ನಾಗಿ ಮಾಡಿಕೊಳ್ಳಿ.',en:'Take up one idea. Make that one idea your life.'},
+{kn:'ಶಕ್ತಿಯೇ ಜೀವನ, ದುರ್ಬಲತೆಯೇ ಮರಣ.',en:'Strength is life; weakness is death.'},
+{kn:'ಎಲ್ಲಾ ಶಕ್ತಿಯೂ ನಿಮ್ಮೊಳಗೇ ಇದೆ; ನೀವು ಏನನ್ನಾದರೂ ಸಾಧಿಸಬಲ್ಲಿರಿ.',en:'All power is within you; you can do anything.'}
+];
+
+var ICONS={
+home:'<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',
+plan:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+edu:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/>',
+lang:'<path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+health:'<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',
+pers:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',
+spirit:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+book:'<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/>',
+goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+report:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+diary:'<path d="M4 20l1-4L17 4l3 3L8 19z"/><path d="M14 7l3 3"/>',
+set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M19.100 4.900L17 7M7 17l-2.100 2.100"/>',
+del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+check:'<path d="M5 12.5l4.500 4.500L19 7.500"/>'
+};
+var SECTIONS=['plan','edu','lang','health','pers','spirit','book','goal','report','diary'];
+
+function ico(n,sz,col,sw){return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="'+col+'" stroke-width="'+(sw||1.8)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[n]+'</svg>';}
+
+function pad(n){return n<10?'0'+n:''+n;}
+function ds(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function parse(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function today(){return ds(new Date());}
+function shift(s,n){var d=parse(s);d.setDate(d.getDate()+n);return ds(d);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+function load(){
+  try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.tasks&&s.lang)return s;}catch(e){}
+  return {lang:'kn',tasks:[]};
+}
+var S=load();
+var view='home';
+var day=today();
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function t(k){return I18N[S.lang][k];}
+
+function dateLabel(s){
+  try{return parse(s).toLocaleDateString(S.lang==='kn'?'kn-IN':'en-IN',{weekday:'long',day:'numeric',month:'long'});}
+  catch(e){return s;}
+}
+function fmtTime(v){
+  if(!v)return '';
+  var p=v.split(':'),h=+p[0],m=p[1];
+  return (h%12||12)+':'+m+' '+(h<12?'AM':'PM');
+}
+function tasksOf(d){
+  return S.tasks.filter(function(x){return x.date===d;}).sort(function(a,b){return (a.time||'99:99').localeCompare(b.time||'99:99');});
+}
+function stats(d){
+  var l=tasksOf(d),n=l.filter(function(x){return x.done;}).length;
+  return {total:l.length,done:n,pct:l.length?Math.round(n*100/l.length):0};
+}
+function streak(){
+  var n=0,d=today();
+  var has=function(x){return S.tasks.some(function(k){return k.date===x&&k.done;});};
+  if(!has(d))d=shift(d,-1);
+  while(has(d)&&n<3650){n++;d=shift(d,-1);}
+  return n;
+}
+
+function header(){
+  var h=new Date().getHours();
+  var g=h<12?'gM':h<16?'gA':h<20?'gE':'gN';
+  return '<div class="hd"><div><div class="brand">VIVEKA</div><div class="hello">'+t(g)+'</div><div class="date">'+esc(dateLabel(today()))+'</div></div>'+
+  '<button class="lang" data-a="lang" aria-label="ಕನ್ನಡ / English"><span class="'+(S.lang==='kn'?'on':'')+'">ಕನ್ನಡ</span><span class="'+(S.lang==='en'?'on':'')+'">EN</span></button></div>';
+}
+function bar(title){return '<div class="bar"><h1>'+esc(title)+'</h1></div>';}
+function quoteCard(){
+  var y=new Date().getFullYear(),doy=Math.floor((new Date()-new Date(y,0,0))/864e5);
+  var q=QUOTES[doy%QUOTES.length];
+  return '<div class="quote"><span class="k">'+t('quoteK')+'</span><span class="q">'+esc(q[S.lang])+'</span><span class="a">'+t('swami')+'</span></div>';
+}
+function progressCard(st){
+  var C=213.63,off=(C*(1-st.pct/100)).toFixed(2);
+  var msg=st.total?(st.done+'/'+st.total+' '+t('doneOf')+'. '+t('keep')):t('startNow');
+  return '<div class="card prog"><div class="ring"><svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="'+st.pct+'%"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="8"/><circle cx="42" cy="42" r="34" fill="none" stroke="#8FDDB0" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'"/></svg><b>'+st.pct+'%</b></div>'+
+  '<div><div class="t">'+t('progress')+'</div><div class="s">'+esc(msg)+'</div><div class="f">'+t('streak')+': '+streak()+' '+t('days')+'</div></div></div>';
+}
+function taskRow(k,withDel){
+  return '<div class="task'+(k.done?' done':'')+'"><button class="chk" data-a="toggle" data-id="'+k.id+'" aria-pressed="'+(k.done?'true':'false')+'" aria-label="'+t('mark')+': '+esc(k.title)+'"><i>'+ico('check',14,'#0B2F23',3.5)+'</i></button>'+
+  '<div class="tt"><span class="tn">'+esc(k.title)+'</span>'+(k.time?'<span class="tm">'+fmtTime(k.time)+'</span>':'')+'</div>'+
+  (withDel?'<button class="del" data-a="del" data-id="'+k.id+'" aria-label="'+t('del')+': '+esc(k.title)+'">'+ico('del',20,'currentColor',1.8)+'</button>':'')+'</div>';
+}
+function sections(){
+  var h='<div class="sec"><h2>'+t('mySec')+'</h2><div class="grid">';
+  SECTIONS.forEach(function(k){
+    var v=k==='plan'?'plan':'soon:'+k;
+    h+='<button class="tile" data-a="go" data-v="'+v+'"><i>'+ico(k,24,'#8FDDB0',1.8)+'</i><span>'+t('s_'+k)+'</span></button>';
+  });
+  return h+'</div></div>';
+}
+
+function home(){
+  var d=today(),list=tasksOf(d).slice(0,5);
+  var body=list.length?list.map(function(k){return taskRow(k,false);}).join(''):'<div class="empty">'+t('empty')+'<br><button class="btn" data-a="go" data-v="plan">'+t('addTask')+'</button></div>';
+  return header()+quoteCard()+progressCard(stats(d))+
+  '<div class="sec"><div class="row"><h2>'+t('todayTasks')+'</h2><button class="lnk" data-a="go" data-v="plan">'+t('seeAll')+'</button></div>'+body+'</div>'+sections();
+}
+function planner(){
+  var list=tasksOf(day);
+  var label=(day===today()?t('today')+' · ':'')+dateLabel(day);
+  var body=list.length?list.map(function(k){return taskRow(k,true);}).join(''):'<div class="empty">'+t('empty')+'</div>';
+  return bar(t('nPlan'))+
+  '<div class="dnav"><button data-a="day" data-d="-1" aria-label="'+t('prev')+'">&#8249;</button><button class="dl" data-a="day" data-d="0">'+esc(label)+'</button><button data-a="day" data-d="1" aria-label="'+t('next')+'">&#8250;</button></div>'+
+  progressCard(stats(day))+
+  '<form id="addForm" class="add" autocomplete="off"><input id="tt" type="text" maxlength="120" required placeholder="'+t('ph')+'" aria-label="'+t('ph')+'"><div class="r"><input id="tm" type="time" aria-label="'+t('time')+'"><button class="btn" type="submit">'+t('add')+'</button></div></form>'+
+  '<div class="sec">'+body+'</div>';
+}
+function soon(k){
+  return bar(t('s_'+k))+'<div class="card soon">'+ico(k,44,'#8FDDB0',1.6)+'<h2>'+t('soon')+'</h2><div class="p">'+t('soonD')+'</div></div>';
+}
+function settings(){
+  return bar(t('nSet'))+
+  '<div class="sec"><h2>'+t('language')+'</h2><div class="opt"><button data-a="setlang" data-l="kn" class="'+(S.lang==='kn'?'on':'')+'">ಕನ್ನಡ</button><button data-a="setlang" data-l="en" class="'+(S.lang==='en'?'on':'')+'">English</button></div></div>'+
+  '<div class="card note">'+t('privacy')+'</div>'+
+  '<div><button class="danger" data-a="clear">'+t('clear')+'</button></div>'+
+  '<div class="date">'+t('version')+' '+VERSION+'</div>';
+}
+function nav(){
+  var items=[['home','home','nHome'],['plan','plan','nPlan'],['soon:report','report','nReport'],['soon:diary','diary','nDiary'],['set','set','nSet']];
+  var h='<nav><div>';
+  items.forEach(function(i){
+    h+='<button data-a="go" data-v="'+i[0]+'" class="'+(view===i[0]?'on':'')+'">'+ico(i[1],22,'currentColor',2)+'<span>'+t(i[2])+'</span></button>';
+  });
+  return h+'</div></nav>';
+}
+
+function render(){
+  var y=window.scrollY,h;
+  if(view==='home')h=home();
+  else if(view==='plan')h=planner();
+  else if(view==='set')h=settings();
+  else h=soon(view.slice(5));
+  document.getElementById('app').innerHTML=h+nav();
+  document.documentElement.lang=S.lang;
+  window.scrollTo(0,y);
+}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]');
+  if(!b)return;
+  var a=b.getAttribute('data-a'),id=b.getAttribute('data-id');
+  if(a==='go'){view=b.getAttribute('data-v');render();window.scrollTo(0,0);return;}
+  if(a==='lang'){S.lang=S.lang==='kn'?'en':'kn';save();render();return;}
+  if(a==='setlang'){S.lang=b.getAttribute('data-l');save();render();return;}
+  if(a==='toggle'){S.tasks.forEach(function(k){if(k.id===id)k.done=!k.done;});save();render();return;}
+  if(a==='del'){S.tasks=S.tasks.filter(function(k){return k.id!==id;});save();render();return;}
+  if(a==='day'){var n=+b.getAttribute('data-d');day=n===0?today():shift(day,n);render();return;}
+  if(a==='clear'){
+    if(window.confirm(t('confirmClear'))){var l=S.lang;S={lang:l,tasks:[]};save();render();}
+    return;
+  }
+});
+document.addEventListener('submit',function(e){
+  if(e.target.id!=='addForm')return;
+  e.preventDefault();
+  var title=document.getElementById('tt').value.trim();
+  if(!title)return;
+  S.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:title,time:document.getElementById('tm').value||'',date:day,done:false});
+  save();render();
+});
+
+render();
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+}
+})();
+</script>
+</body>
+</html>
